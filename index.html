@@ -22,7 +22,7 @@
   --accent:#7b2141; --accent-ink:#ffffff; --accent-soft:rgba(123,33,65,.10);
   --floor:#dde3e0; --grid:rgba(27,34,38,.07);
   --s-g:#6cc588; --s-y:#efcf45; --s-o:#f19a4b; --s-r:#e6665c; --on-s:#191c1e;
-  --free:#ffffff; --free-line:#93a19c; --danger:#b3261e; --scrim:rgba(18,22,25,.45);
+  --free:#ffffff; --free-line:#93a19c; --draft:#d6337f; --draft-soft:rgba(214,51,127,.12); --danger:#b3261e; --scrim:rgba(18,22,25,.45);
   --shadow:0 1px 2px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.08);
   --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --f-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -32,14 +32,14 @@
   --accent:#d8668f; --accent-ink:#1a0d12; --accent-soft:rgba(216,102,143,.16);
   --floor:#192024; --grid:rgba(230,235,237,.06);
   --s-g:#5dbb7b; --s-y:#e2c03c; --s-o:#e88d40; --s-r:#df5c52; --on-s:#141618;
-  --free:#283136; --free-line:#5d6c73; --danger:#ff8a80; --scrim:rgba(0,0,0,.6);
+  --free:#283136; --free-line:#5d6c73; --draft:#f07ab3; --draft-soft:rgba(240,122,179,.16); --danger:#ff8a80; --scrim:rgba(0,0,0,.6);
   --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.35); color-scheme:dark }}
 :root[data-theme="dark"]{
   --bg:#141a1d; --surface:#1e2529; --surface-2:#252d32; --ink:#e6ebed; --muted:#97a4ab; --line:#334047;
   --accent:#d8668f; --accent-ink:#1a0d12; --accent-soft:rgba(216,102,143,.16);
   --floor:#192024; --grid:rgba(230,235,237,.06);
   --s-g:#5dbb7b; --s-y:#e2c03c; --s-o:#e88d40; --s-r:#df5c52; --on-s:#141618;
-  --free:#283136; --free-line:#5d6c73; --danger:#ff8a80; --scrim:rgba(0,0,0,.6);
+  --free:#283136; --free-line:#5d6c73; --draft:#f07ab3; --draft-soft:rgba(240,122,179,.16); --danger:#ff8a80; --scrim:rgba(0,0,0,.6);
   --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.35); color-scheme:dark }
 
 *{box-sizing:border-box}
@@ -90,7 +90,7 @@ button{cursor:pointer}
 @media (min-width:980px){.layout{grid-template-columns:minmax(0,1fr) 340px}}
 .planwrap{display:flex;flex-direction:column;gap:8px;min-width:0}
 .banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:600}
-.banner .btn{height:34px;margin-left:auto}
+.banner .btn{height:34px;margin-left:auto;color:var(--ink);background:var(--surface)}
 .notice{padding:8px 12px;border-radius:10px;background:var(--surface);border:1px dashed var(--line);color:var(--muted);font-size:13px}
 
 /* plan */
@@ -110,6 +110,9 @@ button{cursor:pointer}
 .table.round{border-radius:50%}
 .table.booked{border-color:rgba(0,0,0,.28);color:var(--on-s)}
 .table.over{box-shadow:0 0 0 3px var(--danger)}
+.table.draft{outline:4px dashed var(--draft);outline-offset:2px}
+.t-draft{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);font-size:max(9px,.95cqw);font-weight:800;letter-spacing:.06em;background:var(--draft);color:#fff;border-radius:4px;padding:0 4px;line-height:1.35}
+.t-blk{position:absolute;bottom:3px;right:4px;font-size:max(10px,1.05cqw);font-weight:800;background:var(--danger);color:#fff;border-radius:4px;padding:0 4px;line-height:1.35}
 .table.inactive{opacity:.45;border-style:dotted}
 .table.src{box-shadow:0 0 0 4px var(--accent)}
 .t-label{font-family:var(--f-display);font-weight:700;font-size:max(15px,2.7cqw);line-height:1}
@@ -211,6 +214,14 @@ textarea.input{height:auto;min-height:70px;padding:10px 12px;resize:vertical}
 .slot[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--surface)}
 .check{display:flex;gap:10px;align-items:center;font-weight:600;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
 .check input{width:22px;height:22px;accent-color:var(--accent)}
+.warn.black{background:var(--danger);color:var(--surface);border-left-color:var(--ink);font-weight:600}
+.info{padding:9px 12px;border-radius:10px;background:var(--surface-2);color:var(--ink);font-size:14px;border-left:4px solid var(--free-line)}
+.draftbar{padding:8px 12px;border-radius:10px;background:var(--draft-soft);border-left:4px solid var(--draft);font-weight:600;font-size:14px}
+.tag.blk{background:var(--danger)}
+.tag.dr{background:var(--draft)}
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.who button{min-height:64px;border-radius:12px;border:2px solid var(--line);background:var(--surface-2);font-family:var(--f-display);font-size:22px;font-weight:700}
+.who button:hover{border-color:var(--accent)}
 .warn{padding:9px 12px;border-radius:10px;background:var(--accent-soft);color:var(--ink);font-size:14px;border-left:4px solid var(--accent)}
 .actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding-top:4px}
 .actions .grow{margin-right:auto}
@@ -320,7 +331,7 @@ const PH=64; // plan height in units (width = 100)
 /* ---------- default configuration (the room, not the bookings) ---------- */
 const T=(id,label,floor,x,y,w,h,seats,max,shape,active)=>({id,label,floor,x,y,w:w||11,h:h||10,seats:seats||4,max:max||6,shape:shape||'rect',active:active!==false});
 const DEFAULT={
-  season:'inverno', release:'21:00', openDays:[3,4,5,6,0],
+  season:'inverno', release:'21:00', releasePranzo:'14:00', staff:[], openDays:[3,4,5,6,0],
   floors:[{id:'sotto',name:'Sala sotto',active:true},{id:'sopra',name:'Sala sopra',active:true},{id:'terrazza',name:'Terrazza',active:false}],
   seasons:{
     inverno:{pranzo:{from:'12:00',to:'14:00',bands:['12:15','12:45','13:15']},cena:{from:'19:00',to:'21:45',bands:['19:30','20:00','20:30']}},
@@ -338,7 +349,7 @@ const DEFAULT={
 function normalize(d){
   const c=clone(DEFAULT); if(!d) return c;
   const x=clone(d);
-  ['season','release','openDays','floors','tables'].forEach(k=>{if(x[k]!==undefined)c[k]=x[k]});
+  ['season','release','releasePranzo','staff','openDays','floors','tables'].forEach(k=>{if(x[k]!==undefined)c[k]=x[k]});
   if(x.seasons) for(const s of ['inverno','estate']) for(const v of ['pranzo','cena']) if(x.seasons[s]&&x.seasons[s][v]) c.seasons[s][v]=Object.assign(c.seasons[s][v],x.seasons[s][v]);
   return c;
 }
@@ -347,7 +358,16 @@ function normalize(d){
 let cfg=normalize(null), bookings=[], merges={}, ready=false, pendingRender=false;
 const now=new Date();
 const ui={date:isoOf(now),svc:now.getHours()<16?'pranzo':'cena',floor:'sotto',edit:false,pick:null,dragging:false,showCancelled:false};
-let unsubB=null,unsubM=null,unsubC=null,user=null;
+let unsubB=null,unsubM=null,unsubC=null,unsubK=null,user=null;
+let blk={};
+const phoneKey=p=>{let d=String(p||'').replace(/\D/g,''); if(d.startsWith('0039'))d=d.slice(4); else if(d.length>10&&d.startsWith('39'))d=d.slice(2); return d.length>=6?d:'';};
+const blkOf=p=>{const k=phoneKey(p);return k?blk[k]:null};
+/* drafts: kept on this device only, so a half-typed booking survives a tap outside the sheet */
+const DKEY='portego-bozze';
+function loadDrafts(){try{return JSON.parse(localStorage.getItem(DKEY)||'{}')}catch(e){return {}}}
+function storeDrafts(d){try{localStorage.setItem(DKEY,JSON.stringify(d))}catch(e){}}
+function dropDraft(id){const d=loadDrafts();if(d[id]){delete d[id];storeDrafts(d)}}
+const draftsNow=()=>Object.values(loadDrafts()).filter(d=>d.date===ui.date&&d.service===ui.svc);
 
 /* ---------- persistence (Firestore). Writes are not awaited: they apply on screen at once and go out when the network allows ---------- */
 function writeErr(e){
@@ -361,6 +381,7 @@ function saveBooking(b){
   const body=Object.assign({},b); delete body.id;
   body.updatedAt=new Date().toISOString(); body.updatedBy=who(); if(!body.createdBy) body.createdBy=who();
   body.pax=parseInt(body.pax,10)||1;
+  body.phoneKey=phoneKey(body.phone);
   setDoc(doc(fdb,'prenotazioni',b.id),body).catch(writeErr); return true;
 }
 function deleteBooking(id){ deleteDoc(doc(fdb,'prenotazioni',id)).catch(writeErr); return true; }
@@ -390,7 +411,7 @@ function subscribeDate(){
   },e=>{setSync('err');writeErr(e)});
   unsubM=onSnapshot(doc(fdb,'unioni',ui.date),s=>{const d=s.exists()?s.data():{};merges={};for(const k of ['pranzo','cena'])merges[k]=(d[k]||[]).map(x=>String(x).split(',').filter(Boolean));render()},()=>setSync('err'));
 }
-function stopAll(){ [unsubB,unsubM,unsubC].forEach(u=>u&&u()); unsubB=unsubM=unsubC=null; }
+function stopAll(){ [unsubB,unsubM,unsubC,unsubK].forEach(u=>u&&u()); unsubB=unsubM=unsubC=unsubK=null; }
 
 /* ---------- export and cleanup ---------- */
 async function exportCsv(){
@@ -399,9 +420,9 @@ async function exportCsv(){
     const s=await getDocs(collection(fdb,'prenotazioni'));
     const rows=s.docs.map(d=>d.data()).sort((a,b)=>(a.date+a.service+a.time).localeCompare(b.date+b.service+b.time));
     const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-    const head=['Data','Servizio','Orario','Tavolo','Sala','Nome','Persone','Telefono','Note','Lascia il tavolo','Arrivati','Annullata','Presa da','Creata il'];
+    const head=['Data','Servizio','Orario','Tavolo','Sala','Nome','Persone','Telefono','Note','Lascia il tavolo','Arrivati','Ora arrivo','Ritardo (min)','Annullata','Presa da','Account','Creata il'];
     const lines=[head.map(q).join(';')].concat(rows.map(r=>{const t=tById(r.table);
-      return [r.date,r.service,r.time,t?t.label:r.table,t?floorName(t.floor):'',r.name,r.pax,r.phone,r.notes,r.leave?'sì':'',r.arrived?'sì':'',REASON[r.status]||'',r.createdBy,r.createdAt].map(q).join(';')}));
+      return [r.date,r.service,r.time,t?t.label:r.table,t?floorName(t.floor):'',r.name,r.pax,r.phone,r.notes,r.leave?'sì':'',r.arrived?'sì':'',r.arrivedAt?new Date(r.arrivedAt).toTimeString().slice(0,5):'',r.arrivedAt?arrivalDelta(r):'',REASON[r.status]||'',r.takenBy||'',r.createdBy,r.createdAt].map(q).join(';')}));
     const blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='prenotazioni-portego-'+isoOf(new Date())+'.csv';
     document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
@@ -439,9 +460,10 @@ function band(time,svc){
 }
 const isOpen=iso=>cfg.openDays.includes(dateOf(iso).getDay());
 function slots(svc){const c=sc(svc),out=[];for(let m=toMin(c.from);m<=toMin(c.to);m+=15)out.push(fromMin(m));return out}
+const relFor=svc=>svc==='pranzo'?(cfg.releasePranzo||'14:00'):(cfg.release||'21:00');
 function conflicts(list){
   // two bookings on one table clash unless the earlier one leaves by the release time and the later one arrives from then on
-  const rel=toMin(cfg.release), out=[];
+  const rel=toMin(relFor((list[0]||{}).service||ui.svc)), out=[];
   for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){
     const a=list[i],b=list[j]; const [e,l]=toMin(a.time)<=toMin(b.time)?[a,b]:[b,a];
     if(!(e.leave && toMin(l.time)>=rel)) out.push([e,l]);
@@ -520,13 +542,15 @@ function renderPlan(){
         if(list[0].arrived) html+='<span class="t-ok" aria-hidden="true">✓</span>';
         if(list.length===1) html+='<span class="t-sub">'+esc(list[0].name)+'</span>';
         if(list.length>2) html+='<span class="t-sub">+'+(list.length-2)+'</span>';
-        if(list.some(b=>b.leave)) html+='<span class="t-rel">'+esc(cfg.release.replace(':00',''))+'</span>';
+        if(list.some(b=>b.leave)) html+='<span class="t-rel">'+esc(relFor(ui.svc).replace(':00',''))+'</span>';
       } else html+='<span class="t-sub">unito a '+esc((tById(unit[0])||{}).label)+'</span>';
       const maxTurn=Math.max(...list.map(b=>+b.pax||0));
       if(maxTurn>cap.max) el.classList.add('over');
     } else {
       html+='<span class="t-sub t-seats">'+(isLeader?(unit.length>1?cap.seats+'–'+cap.max+' p':t.seats+'–'+t.max+' p'):'unito')+'</span>';
     }
+    if(isLeader&&list.some(b=>blkOf(b.phone))) html+='<span class="t-blk" title="Lista nera">!</span>';
+    if(isLeader&&draftsNow().some(d=>leaderOf(d.table)===t.id)){el.classList.add('draft');html+='<span class="t-draft">BOZZA</span>';}
     if(!t.active) html+='<span class="t-sub t-seats">non attivo</span>';
     el.innerHTML=html;
     el.setAttribute('aria-label','Tavolo '+t.label+(list.length?', '+list.length+' prenotazioni, '+pax+' persone':', libero'));
@@ -563,6 +587,7 @@ function renderSide(){
   const b=sc().bands;
   $('#legend').innerHTML='<span><i class="dot s-g"></i>fino alle '+esc(b[0])+'</span><span><i class="dot s-y"></i>entro le '+esc(b[1])+'</span><span><i class="dot s-o"></i>entro le '+esc(b[2])+'</span><span><i class="dot s-r"></i>dopo le '+esc(b[2])+'</span><span><i class="dot s-f"></i>libero</span>';
   const wrap=$('#listWrap');
+  const drafts=draftsNow();
   const canc=cancelledList();
   let out=list.length?'<ol class="blist">'+list.map(x=>bookingRow(x,true)).join('')+'</ol>'
     :'<div class="card"><p class="empty-list">Nessuna prenotazione per questo servizio. Tocca un tavolo libero sulla piantina per aggiungerne una.</p></div>';
@@ -574,7 +599,9 @@ function renderSide(){
           '<span class="bmeta">Tav. '+(t?esc(unitLabel(t.id)):'?')+(x.phone?' · '+esc(x.phone):'')+(x.cancelledBy?' · segnata da '+esc(x.cancelledBy):'')+'</span>'+
           '<span class="cbtns"><button class="btn" data-restore="'+esc(x.id)+'">Ripristina</button><button class="btn danger" data-purge="'+esc(x.id)+'">Elimina</button></span></li>'}).join('')+'</ol></details>';
   }
+  if(drafts.length) out='<div class="card" style="padding:10px"><div class="lbl" style="margin-bottom:6px">Bozze da completare</div><ol class="blist">'+drafts.map(d=>'<li><button class="bitem" data-draft="'+esc(d.id)+'"><span class="tchip" style="background:var(--draft);color:#fff">'+esc(d.time||'--:--')+'</span><span class="bname">'+esc(d.name||'Senza nome')+'<span class="tag dr">BOZZA</span></span><span class="bpax">'+esc(d.pax)+' p</span><span class="bmeta">Tav. '+esc(unitLabel(d.table))+(d.takenBy?' · '+esc(d.takenBy):'')+(d.phone?' · '+esc(d.phone):'')+'</span></button></li>').join('')+'</ol></div>'+out;
   wrap.innerHTML=out;
+  wrap.querySelectorAll('[data-draft]').forEach(el=>el.onclick=()=>resumeDraft(el.dataset.draft));
   wireRows(wrap);
   const box=$('#cancBox'); if(box) box.addEventListener('toggle',()=>{ui.showCancelled=box.open});
   wrap.querySelectorAll('[data-restore]').forEach(el=>el.onclick=()=>{const bk=bookings.find(z=>z.id===el.dataset.restore);if(bk)restoreBooking(bk)});
@@ -601,12 +628,15 @@ function restoreBooking(b){
   toast(clash?'Ripristinata. Attenzione: il tavolo è già occupato da '+clash.name+' alle '+clash.time+'.':b.name+': prenotazione ripristinata.');
 }
 
+function arrivalDelta(x){ if(!x.arrivedAt) return null; const d=new Date(x.arrivedAt); if(isNaN(d)) return null; return (d.getHours()*60+d.getMinutes())-toMin(x.time); }
+function arrivalText(x){ const d=new Date(x.arrivedAt), hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'), m=arrivalDelta(x);
+  return 'arrivati '+hm+(m===null||isNaN(m)?'':m===0?' (puntuali)':m>0?' (+'+m+' min)':' ('+m+' min)'); }
 function bookingRow(x,withTable){
   const t=tById(leaderOf(x.table));
   const meta=withTable?('Tav. '+(t?esc(unitLabel(t.id))+' · '+esc(floorName(t.floor)):'eliminato')+(x.phone?' · '+esc(x.phone):'')):esc(x.phone||'senza telefono');
   return '<li class="brow"><button class="arr" data-arr="'+esc(x.id)+'" aria-pressed="'+(!!x.arrived)+'" aria-label="'+(x.arrived?'Annulla arrivo di ':'Segna arrivati ')+esc(x.name)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>'+
-    '<button class="bitem'+(x.arrived?' done':'')+'" data-id="'+esc(x.id)+'"><span class="tchip s-'+band(x.time)+'">'+esc(x.time)+'</span><span class="bname">'+esc(x.name)+(x.leave?'<span class="tag">'+esc(cfg.release)+'</span>':'')+'</span><span class="bpax">'+esc(x.pax)+' p</span>'+
-    '<span class="bmeta">'+meta+(x.notes?' · '+esc(x.notes):'')+'</span></button></li>';
+    '<button class="bitem'+(x.arrived?' done':'')+'" data-id="'+esc(x.id)+'"><span class="tchip s-'+band(x.time)+'">'+esc(x.time)+'</span><span class="bname">'+esc(x.name)+(x.leave?'<span class="tag">'+esc(relFor(x.service))+'</span>':'')+(blkOf(x.phone)?'<span class="tag blk">LISTA NERA</span>':'')+'</span><span class="bpax">'+esc(x.pax)+' p</span>'+
+    '<span class="bmeta">'+(x.arrived&&x.arrivedAt?'<b>'+esc(arrivalText(x))+'</b> · ':'')+meta+(x.takenBy?' · presa da '+esc(x.takenBy):'')+(x.notes?' · '+esc(x.notes):'')+'</span></button></li>';
 }
 function wireRows(root,after){
   root.querySelectorAll('.bitem').forEach(el=>el.onclick=()=>{const bk=bookings.find(z=>z.id===el.dataset.id);if(bk)openBooking(bk)});
@@ -615,7 +645,7 @@ function wireRows(root,after){
 function toggleArrived(b){
   const now=!b.arrived;
   saveBooking(Object.assign({},b,{arrived:now,arrivedAt:now?new Date().toISOString():''}));
-  toast(now?b.name+': arrivati.':b.name+': arrivo annullato.');
+  toast(now?b.name+': arrivati alle '+new Date().toTimeString().slice(0,5)+'.':b.name+': arrivo annullato.');
 }
 
 /* ---------- table pointer handling: tap, long press, drag ---------- */
@@ -658,7 +688,9 @@ function tap(id){
   }
   if(ui.edit) return openTableSettings(id);
   const list=unitBookings(id);
-  if(!list.length) openBooking(null,leaderOf(id)); else openTableSheet(id);
+  const dr=draftsNow().find(d=>leaderOf(d.table)===leaderOf(id));
+  if(dr) return resumeDraft(dr.id);
+  if(!list.length) newBooking(leaderOf(id)); else openTableSheet(id);
 }
 
 /* ---------- long-press menu ---------- */
@@ -688,7 +720,7 @@ async function menuAction(btn,id,list){
   const a=btn.dataset.a;
   if(a.startsWith('can:')){closeMenu();const bk=bookings.find(z=>z.id===a.slice(4));if(bk)openCancel(bk);return}
   if(a.startsWith('arr:')){closeMenu();const bk=bookings.find(z=>z.id===a.slice(4));if(bk)toggleArrived(bk);return}
-  if(a==='new'){closeMenu();openBooking(null,leaderOf(id))}
+  if(a==='new'){closeMenu();newBooking(leaderOf(id))}
   else if(a==='move'){closeMenu();ui.pick={type:'move',from:id};render()}
   else if(a==='merge'){closeMenu();ui.pick={type:'merge',from:id};render()}
   else if(a==='split'){closeMenu();await saveMerges(groupsNow().filter(g=>!g.includes(id)));toast('Tavoli separati.')}
@@ -721,10 +753,12 @@ async function doMerge(a,b){
 }
 
 /* ---------- sheets ---------- */
-function openSheet(html){ const s=$('#sheet'); s.innerHTML=html; $('#overlay').hidden=false; document.body.classList.add('modal-open'); s.scrollTop=0; }
-function closeSheet(){ $('#overlay').hidden=true; document.body.classList.remove('modal-open'); }
-$('#overlay').addEventListener('pointerdown',e=>{if(e.target.id==='overlay')closeSheet()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#menu').hidden)closeMenu();else if(!$('#overlay').hidden)closeSheet();else if(ui.pick){ui.pick=null;render()}}});
+let formCtx=null;
+function openSheet(html){ formCtx=null; const s=$('#sheet'); s.innerHTML=html; $('#overlay').hidden=false; document.body.classList.add('modal-open'); s.scrollTop=0; }
+function closeSheet(){ formCtx=null; $('#overlay').hidden=true; document.body.classList.remove('modal-open'); }
+function dismissSheet(){ if(formCtx&&formCtx.keep()) toast('Bozza salvata: tocca il tavolo rosa per completarla.'); closeSheet(); }
+$('#overlay').addEventListener('pointerdown',e=>{if(e.target.id==='overlay')dismissSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#menu').hidden)closeMenu();else if(!$('#overlay').hidden)dismissSheet();else if(ui.pick){ui.pick=null;render()}}});
 document.addEventListener('pointerdown',e=>{if(!$('#menu').hidden&&!e.target.closest('#menu'))closeMenu()},true);
 
 function tableOptions(sel){
@@ -734,15 +768,30 @@ function tableOptions(sel){
   }).join('');
 }
 
-function openBooking(bk,tableId){
+function newBooking(tableId){
+  const staff=(cfg.staff||[]).filter(Boolean);
+  if(!staff.length) return openBooking(null,tableId,'');
+  openSheet('<h2>Chi prende la prenotazione?</h2><div class="sub">Tavolo '+esc(unitLabel(tableId))+'</div><div class="who">'+staff.map((n,i)=>'<button type="button" data-w="'+i+'">'+esc(n)+'</button>').join('')+'</div><div class="actions" style="margin-top:14px"><button type="button" class="btn" id="wBack">Annulla</button></div>');
+  document.querySelectorAll('#sheet [data-w]').forEach(el=>el.onclick=()=>openBooking(null,tableId,staff[+el.dataset.w]));
+  $('#wBack').onclick=closeSheet;
+}
+function resumeDraft(id){
+  const d=loadDrafts()[id]; if(!d) return render();
+  const orig=d.isNew?null:bookings.find(z=>z.id===id);
+  if(!d.isNew&&!orig){dropDraft(id);render();return toast('La prenotazione di questa bozza non esiste più.');}
+  openBooking(orig,d.table,d.takenBy,d);
+}
+function openBooking(bk,tableId,waiter,draft){
   const isNew=!bk;
-  const b=bk?Object.assign({},bk):{id:newId(),date:ui.date,service:ui.svc,table:tableId,name:'',pax:2,time:'',phone:'',notes:'',leave:false,createdAt:new Date().toISOString()};
+  const b=bk?Object.assign({},bk):{id:(draft&&draft.id)||newId(),date:ui.date,service:ui.svc,table:tableId,name:'',pax:2,time:'',phone:'',notes:'',leave:false,createdAt:new Date().toISOString(),takenBy:waiter||''};
+  if(draft) ['table','name','pax','time','phone','notes','leave','takenBy','date','service'].forEach(k=>{if(draft[k]!==undefined)b[k]=draft[k]});
   const lead=leaderOf(b.table);
   const sl=slots(b.service);
   openSheet(
     '<h2>'+(isNew?'Nuova prenotazione':'Prenotazione di '+esc(b.name))+'</h2>'+
-    '<div class="sub">'+esc(fmtDate(b.date,{weekday:'long',day:'numeric',month:'long'}))+' · '+(b.service==='pranzo'?'pranzo':'cena')+(b.createdBy?' · presa da '+esc(b.createdBy):'')+'</div>'+
+    '<div class="sub">'+esc(fmtDate(b.date,{weekday:'long',day:'numeric',month:'long'}))+' · '+(b.service==='pranzo'?'pranzo':'cena')+(b.takenBy?' · presa da '+esc(b.takenBy):'')+'</div>'+
     '<form class="form" id="bform" novalidate>'+
+      (draft?'<div class="draftbar">Bozza non ancora salvata: completala e tocca Salva.</div>':'')+
       '<div class="row2"><div class="field"><label for="f-table">Tavolo</label><select class="input" id="f-table">'+tableOptions(lead)+'</select></div>'+
       '<div class="field"><span class="lbl">Persone</span><div class="stepper"><button type="button" id="paxMinus" aria-label="Una persona in meno">−</button><input class="input" id="f-pax" type="number" inputmode="numeric" min="1" max="99" value="'+esc(b.pax)+'" aria-label="Numero di persone"><button type="button" id="paxPlus" aria-label="Una persona in più">+</button></div></div></div>'+
       '<div class="field"><span class="lbl">Orario</span><div class="slots" id="slots">'+sl.map(s=>'<button type="button" class="slot" data-t="'+s+'" aria-pressed="'+(s===b.time)+'"><i class="dot s-'+band(s,b.service)+'"></i>'+s+'</button>').join('')+'</div>'+
@@ -750,11 +799,11 @@ function openBooking(bk,tableId){
       '<div class="row2"><div class="field"><label for="f-name">Nome e cognome</label><input class="input" id="f-name" maxlength="80" autocomplete="off" autocapitalize="words" value="'+esc(b.name)+'"></div>'+
       '<div class="field"><label for="f-phone">Telefono</label><input class="input" id="f-phone" maxlength="30" type="tel" inputmode="tel" autocomplete="off" value="'+esc(b.phone)+'"></div></div>'+
       '<div class="field"><label for="f-notes">Note</label><textarea class="input" id="f-notes" maxlength="500" rows="2" placeholder="Seggiolone, celiaco, compleanno, cane…">'+esc(b.notes)+'</textarea></div>'+
-      '<label class="check"><input type="checkbox" id="f-leave"'+(b.leave?' checked':'')+'> Disponibili a lasciare il tavolo alle '+esc(cfg.release)+'</label>'+
-      (isNew?'':'<label class="check"><input type="checkbox" id="f-arr"'+(b.arrived?' checked':'')+'> Arrivati</label>')+
-      '<div id="bwarn"></div>'+
+      '<label class="check"><input type="checkbox" id="f-leave"'+(b.leave?' checked':'')+'> Disponibili a lasciare il tavolo alle '+esc(relFor(b.service))+'</label>'+
+      (isNew?'':'<label class="check"><input type="checkbox" id="f-arr"'+(b.arrived?' checked':'')+'> Arrivati'+(b.arrived&&b.arrivedAt?' · '+esc(arrivalText(b)):'')+'</label>')+
+      '<div id="bblk"></div><div id="bhist"></div><div id="bwarn"></div>'+
       '<div class="actions">'+(isNew?'':'<button type="button" class="btn danger grow" id="bdel">Elimina prenotazione</button>')+
-        (isNew?'':'<button type="button" class="btn danger" id="bstop">Annulla prenotazione</button>')+'<button type="button" class="btn" id="bcancel">Chiudi</button><button type="submit" class="btn primary">Salva</button></div>'+
+        (isNew?'':'<button type="button" class="btn danger" id="bstop">Annulla prenotazione</button>')+'<button type="button" class="btn" id="bblack">Lista nera</button><button type="button" class="btn" id="bcancel">'+(draft?'Scarta bozza':isNew?'Annulla':'Chiudi')+'</button><button type="submit" class="btn primary">Salva</button></div>'+
     '</form>');
   const f=id=>$('#'+id);
   const check=()=>{
@@ -775,7 +824,35 @@ function openBooking(bk,tableId){
   f('paxPlus').onclick=()=>{f('f-pax').value=Math.min(99,(+f('f-pax').value||0)+1);check()};
   ['f-pax','f-table','f-leave'].forEach(i=>f(i).addEventListener('input',check));
   f('f-table').addEventListener('change',check);
-  f('bcancel').onclick=closeSheet;
+  const readForm=()=>({id:b.id,isNew,date:b.date,service:b.service,takenBy:b.takenBy||'',table:f('f-table').value,name:f('f-name').value.trim(),pax:parseInt(f('f-pax').value,10)||1,time:f('f-time').value,phone:f('f-phone').value.trim(),notes:f('f-notes').value.trim(),leave:f('f-leave').checked,savedAt:new Date().toISOString()});
+  const sig=o=>[o.table,o.name,o.pax,o.time,o.phone,o.notes,o.leave].join('|');
+  const initial=sig(Object.assign({},b,{table:lead}));
+  setTimeout(()=>{formCtx={keep:()=>{const r=readForm(); if(!draft&&sig(r)===initial) return false; const d=loadDrafts(); d[b.id]=r; storeDrafts(d); render(); return true;}}},0);
+  f('bcancel').onclick=()=>{ if(draft) dropDraft(b.id); closeSheet(); render(); if(draft) toast('Bozza scartata.'); };
+  f('bblack').onclick=()=>{ const ph=f('f-phone').value.trim(); if(!phoneKey(ph)) return toast('Scrivi prima il numero di telefono del cliente.'); if(formCtx) formCtx.keep(); openBlacklist(ph,f('f-name').value.trim()); };
+  // phone: blacklist warning and customer history
+  let histT=null;
+  const phoneCheck=()=>{
+    const ph=f('f-phone').value, k=phoneKey(ph), bl=k?blk[k]:null;
+    f('bblk').innerHTML=bl?'<div class="warn black">LISTA NERA'+(bl.name?' · '+esc(bl.name):'')+': '+esc(bl.reason||'nessun motivo scritto')+(bl.date?' ('+esc(fmtDate(bl.date,{day:'numeric',month:'short',year:'numeric'}))+')':'')+'</div>':'';
+    clearTimeout(histT); f('bhist').innerHTML='';
+    if(k.length<9) return;
+    histT=setTimeout(async()=>{
+      try{
+        const s=await getDocs(query(collection(fdb,'prenotazioni'),where('phoneKey','==',k)));
+        if(!f('bhist')||phoneKey(f('f-phone').value)!==k) return;
+        const all=s.docs.map(d=>Object.assign({id:d.id},d.data())).filter(x=>x.id!==b.id);
+        if(!all.length){f('bhist').innerHTML='<div class="info">Cliente nuovo: nessuna prenotazione precedente con questo numero.</div>';return}
+        const ok=all.filter(x=>!x.status), past=ok.filter(x=>x.date<isoOf(new Date())).sort((a,c)=>c.date.localeCompare(a.date));
+        const ns=all.filter(x=>x.status==='noshow').length, dd=all.filter(x=>x.status==='disdetta').length;
+        const last=past[0]||ok.sort((a,c)=>c.date.localeCompare(a.date))[0];
+        f('bhist').innerHTML='<div class="'+(ns?'warn':'info')+'">Cliente già conosciuto: '+ok.length+' prenotazion'+(ok.length===1?'e':'i')+(last?' · ultima '+esc(fmtDate(last.date,{day:'numeric',month:'short',year:'numeric'}))+(last.name?' a nome '+esc(last.name):''):'')+(dd?' · '+dd+(dd===1?' disdetta':' disdette'):'')+(ns?' · <b>'+ns+(ns===1?' mancato arrivo':' mancati arrivi')+'</b>':'')+'</div>';
+        if(!f('f-name').value.trim()&&last&&last.name) f('f-name').value=last.name;
+      }catch(e){}
+    },600);
+  };
+  f('f-phone').addEventListener('input',phoneCheck);
+  phoneCheck();
   if(!isNew) f('bstop').onclick=()=>openCancel(bk);
   if(!isNew) f('bdel').onclick=async e=>{ if(!arm(e.currentTarget,'Tocca ancora per eliminare')) return; if(await deleteBooking(b.id)){closeSheet();toast('Prenotazione eliminata.')} };
   check();
@@ -787,9 +864,26 @@ function openBooking(bk,tableId){
     if(!(pax>0)){f('f-pax').focus();return toast('Indica quante persone.')}
     const out=Object.assign(b,{table:f('f-table').value,name,pax,time,phone:f('f-phone').value.trim(),notes:f('f-notes').value.trim(),leave:f('f-leave').checked});
     if(!isNew){const was=!!bk.arrived, now=f('f-arr').checked; out.arrived=now; out.arrivedAt=now?(was?(bk.arrivedAt||new Date().toISOString()):new Date().toISOString()):'';}
-    if(await saveBooking(out)){closeSheet();toast(isNew?'Prenotazione salvata.':'Prenotazione aggiornata.')}
+    delete out.isNew; delete out.savedAt;
+    if(await saveBooking(out)){dropDraft(b.id);closeSheet();render();toast(isNew?'Prenotazione salvata.':'Prenotazione aggiornata.')}
   };
-  if(isNew) setTimeout(()=>{try{f('f-name').focus({preventScroll:true})}catch(_){}},60);
+  if(isNew&&!draft) setTimeout(()=>{try{f('f-phone').focus({preventScroll:true})}catch(_){}},60);
+}
+
+function openBlacklist(phone,name){
+  const k=phoneKey(phone), cur=blk[k];
+  openSheet('<h2>Lista nera</h2><div class="sub">'+esc(phone)+(name?' · '+esc(name):'')+'</div>'+
+    '<form class="form" id="blform" novalidate>'+
+    (cur?'<div class="warn black">Già in lista nera: '+esc(cur.reason||'')+'</div>':'')+
+    '<div class="field"><label for="bl-reason">Motivo</label><textarea class="input" id="bl-reason" maxlength="300" rows="3" placeholder="Es. andato via senza pagare">'+esc(cur?cur.reason:'')+'</textarea></div>'+
+    '<p class="mini">Scrivi solo fatti, senza giudizi: è un dato che riguarda il cliente.</p>'+
+    '<div class="actions">'+(cur?'<button type="button" class="btn danger grow" id="bl-del">Togli dalla lista nera</button>':'')+'<button type="button" class="btn" id="bl-back">Indietro</button><button type="submit" class="btn primary">Salva</button></div></form>');
+  const back=()=>{ const d=Object.values(loadDrafts()).find(x=>phoneKey(x.phone)===k); if(d) resumeDraft(d.id); else closeSheet(); };
+  $('#bl-back').onclick=back;
+  if(cur) $('#bl-del').onclick=e=>{ if(!arm(e.currentTarget,'Tocca ancora per togliere')) return; deleteDoc(doc(fdb,'listanera',k)).catch(writeErr); toast('Tolto dalla lista nera.'); back(); };
+  $('#blform').onsubmit=e=>{ e.preventDefault(); const reason=$('#bl-reason').value.trim(); if(!reason) return toast('Scrivi il motivo.');
+    setDoc(doc(fdb,'listanera',k),{phone:String(phone).slice(0,30),name:String(name||'').slice(0,80),reason:reason.slice(0,300),date:isoOf(new Date()),by:who()}).catch(writeErr);
+    toast('Aggiunto alla lista nera.'); back(); };
 }
 
 function openTableSheet(id){
@@ -799,7 +893,7 @@ function openTableSheet(id){
     (conflicts(list).length?'<div class="warn" style="margin-top:10px">Due prenotazioni si sovrappongono su questo tavolo.</div>':'')+
     '<div class="actions" style="margin-top:14px"><button class="btn grow" id="tsClose">Chiudi</button><button class="btn primary" id="tsAdd">Aggiungi prenotazione</button></div>');
   wireRows($('#tsList'),()=>openTableSheet(id));
-  $('#tsAdd').onclick=()=>openBooking(null,leaderOf(id));
+  $('#tsAdd').onclick=()=>newBooking(leaderOf(id));
   $('#tsClose').onclick=closeSheet;
 }
 
@@ -848,7 +942,8 @@ function openSettings(){
     '<fieldset><legend>Orari in uso</legend><div class="days">'+['inverno','estate'].map(s=>'<label><input type="radio" name="season" value="'+s+'"'+(w.season===s?' checked':'')+'> '+(s==='inverno'?'Inverno':'Estate')+'</label>').join('')+'</div>'+
     '<p class="mini">Dopo l’ultima fascia il tavolo diventa rosso.</p></fieldset>'+
     ['inverno','estate'].map(s=>'<fieldset><legend>'+(s==='inverno'?'Orari inverno':'Orari estate')+'</legend>'+svcBlock(s,'pranzo')+svcBlock(s,'cena')+'</fieldset>').join('')+
-    '<fieldset><legend>Secondo turno</legend><div class="row2"><div class="field"><label for="s-rel">Ora in cui il tavolo va lasciato</label><input class="input" type="time" id="s-rel" value="'+w.release+'"></div></div></fieldset>'+
+    '<fieldset><legend>Lasciare il tavolo</legend><div class="row2"><div class="field"><label for="s-relp">Pranzo, entro le</label><input class="input" type="time" id="s-relp" value="'+(w.releasePranzo||'14:00')+'"></div><div class="field"><label for="s-rel">Cena, entro le</label><input class="input" type="time" id="s-rel" value="'+w.release+'"></div></div></fieldset>'+
+    '<fieldset><legend>Camerieri</legend><div class="field"><label for="s-staff">Un nome per riga</label><textarea class="input" id="s-staff" rows="4" placeholder="Matteo&#10;Luca&#10;Giulia">'+esc((w.staff||[]).join('\n'))+'</textarea></div><p class="mini">Prima di ogni nuova prenotazione l’app chiede chi la sta prendendo. Lascia vuoto per non chiederlo.</p></fieldset>'+
     '<fieldset><legend>Giorni di apertura</legend><div class="days">'+dayN.map(d=>'<label><input type="checkbox" data-day="'+d[0]+'"'+(w.openDays.includes(d[0])?' checked':'')+'> '+d[1]+'</label>').join('')+'</div></fieldset>'+
     '<fieldset><legend>Sale</legend>'+w.floors.map(f=>'<div class="row2"><div class="field"><label for="fl-'+f.id+'">Nome</label><input class="input" id="fl-'+f.id+'" value="'+esc(f.name)+'"></div><label class="check"><input type="checkbox" id="fa-'+f.id+'"'+(f.active?' checked':'')+'> In uso</label></div>').join('')+
     '<p class="mini">Accendi la terrazza in estate, poi disegnala con “Modifica sala”.</p></fieldset>'+
@@ -871,6 +966,8 @@ function openSettings(){
     }
     w.season=(document.querySelector('input[name="season"]:checked')||{}).value||'inverno';
     w.release=$('#s-rel').value||'21:00';
+    w.releasePranzo=$('#s-relp').value||'14:00';
+    w.staff=$('#s-staff').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,20);
     w.openDays=[...document.querySelectorAll('[data-day]')].filter(x=>x.checked).map(x=>+x.dataset.day);
     w.floors.forEach(f=>{f.name=$('#fl-'+f.id).value.trim()||f.name;f.active=$('#fa-'+f.id).checked});
     if(!w.floors.some(f=>f.active)) return toast('Tieni almeno una sala in uso.');
@@ -919,6 +1016,7 @@ onAuthStateChanged(auth,u=>{
   if(!u){ stopAll(); ready=false; $('#app').hidden=true; $('#login').hidden=false; return; }
   $('#login').hidden=true; $('#app').hidden=false; $('#l-pass').value='';
   ready=true; setSync('wait');
+  unsubK=onSnapshot(collection(fdb,'listanera'),s=>{blk={};s.docs.forEach(d=>blk[d.id]=d.data());render()},()=>{});
   unsubC=onSnapshot(doc(fdb,'config','sala'),s=>{ cfg=normalize(s.exists()?s.data():null); render(); },()=>setSync('err'));
   if(!isOpen(ui.date)) stepDay(1); else subscribeDate();
 });
